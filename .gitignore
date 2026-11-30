@@ -1,0 +1,49 @@
+# =============================================================================
+# .gitignore — Projetos de Data Analytics, Ciência de Dados & BI (Python)
+# =============================================================================
+
+# Ambientes Virtuais
+.venv/
+venv/
+env/
+ENV/
+
+# Bytecode e Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebooks Checkpoints
+.ipynb_checkpoints/
+
+# Dados Brutos Volumosos, Parquets Temporários e Dumps Locais
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.sqlite
+*.db
+*_temp.csv
+*_raw_dump.csv
+dados_brutos_sensíveis/
+
+# Credenciais, Variáveis de Ambiente e Segredos
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# Arquivos de Sistema e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
