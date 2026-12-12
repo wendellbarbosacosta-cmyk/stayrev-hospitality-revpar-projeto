@@ -95,9 +95,13 @@ $$\text{Net RevPAR} = \text{RevPAR Bruto} \times \left(1 - \text{Custo Efetivo d
 
 A execução do pipeline exporta no diretório `relatorios_hotelaria_revpar/`:
 
-1. **`01_net_revpar_vs_dependencia_ota.png` (300 DPI):** Boxplot executivo evidenciando a queda estrutural do Net RevPAR conforme a propriedade avança da faixa Saudável (`<= 35% OTA`) para Dependência Crítica (`> 55% OTA`).
-2. **`02_comissoes_ota_por_praca.png` (300 DPI):** Ranking das 5 praças regionais brasileiras por volume anual de comissões transferidas às OTAs (em R\$ Milhões).
-3. **`painel_hotelaria_revpar_interativo.html` (Plotly Dark):** Painel interativo cruzando *Share OTA (%)* versus *Net RevPAR (R\$)*, dimensionado pelo inventário de quartos e colorido por categoria hoteleira.
+### 1. Net RevPAR (R$) por Faixa de Dependência de OTAs
+![Net RevPAR vs Dependência OTA](./relatorios_hotelaria_revpar/01_net_revpar_vs_dependencia_ota.png)
+
+### 2. Comissões Anuais Pagas a OTAs por Praça Hoteleira (R$ Milhões)
+![Comissões OTA por Praça](./relatorios_hotelaria_revpar/02_comissoes_ota_por_praca.png)
+
+* **`painel_hotelaria_revpar_interativo.html` (Plotly Dark):** [`relatorios_hotelaria_revpar/painel_hotelaria_revpar_interativo.html`](./relatorios_hotelaria_revpar/painel_hotelaria_revpar_interativo.html) — painel interativo cruzando *Share OTA (%)* versus *Net RevPAR (R\$)*, dimensionado pelo inventário de quartos e colorido por categoria hoteleira.
 
 ---
 
@@ -136,5 +140,5 @@ python pipeline_hospitality_revpar_analytics.py
 ---
 
 ## 📅 Auditoria e Certificação Técnica
-- **Data da Auditoria e Validação:** 30/11/2026
-- **Status da Validação:** 10/10 testes unitários automatizados aprovados (Pytest), pipeline analítico 100% vetorizado em Pandas/NumPy e automação CI/CD ativa via GitHub Actions.
+- **Data da Auditoria e Validação:** 12/12/2026
+- **Status da Validação:** 10/10 testes unitários automatizados aprovados (Pytest), pipeline analítico 100% vetorizado em Pandas/NumPy, gráficos 300 DPI e automação CI/CD ativa via GitHub Actions.

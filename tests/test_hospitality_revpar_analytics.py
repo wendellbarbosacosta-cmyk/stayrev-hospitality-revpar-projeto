@@ -1,20 +1,24 @@
 """
-Test Suite: StayRev Hospitality & RevPAR Analytics Pipeline.
+Test Suite: StayRev Hospitality & RevPAR Analytics Pipeline (Portfolio Integration).
 
 Valida a integridade matemática, regras de negócio hoteleiras (USALI / STR Benchmarks),
 funções de classificação escalares e vetorizadas (NumPy select), consistência estatística
 do dataset de 500 propriedades e modelagem financeira das 3 perguntas executivas.
 """
 
+import os
 from pathlib import Path
 import sys
 import numpy as np
 import pandas as pd
 import pytest
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+MODULE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if MODULE_DIR not in sys.path:
+    sys.path.insert(0, MODULE_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 from pipeline_hospitality_revpar_analytics import (
     HospitalityConfig,
@@ -30,7 +34,6 @@ from pipeline_hospitality_revpar_analytics import (
     responder_pergunta_1,
     responder_pergunta_2,
     responder_pergunta_3,
-    answer_business_questions,
     export_visual_reports,
 )
 
@@ -44,7 +47,8 @@ def sample_dataset() -> pd.DataFrame:
 @pytest.fixture(scope="module")
 def real_dataset() -> pd.DataFrame:
     """Fixture que carrega o dataset oficial calibrado (500 propriedades)."""
-    return load_or_generate_dataset()
+    csv_path = Path(MODULE_DIR) / "dataset_hotelaria_revpar_propriedades.csv"
+    return load_or_generate_dataset(csv_path=csv_path)
 
 
 def test_hospitality_config_defaults():
@@ -139,22 +143,17 @@ def test_dataset_generation_shape_and_columns(sample_dataset: pd.DataFrame):
 
 def test_dataset_mathematical_and_financial_integrity(real_dataset: pd.DataFrame):
     """Valida a consistência algébrica de RevPAR Bruto, Net RevPAR e Dreno Financeiro."""
-    # 1. RevPAR Bruto = ADR * (Ocupação / 100)
     revpar_calculado = (real_dataset["adr_rs"] * (real_dataset["ocupacao_pct"] / 100.0)).round(2)
     assert np.all(np.isclose(real_dataset["revpar_bruto_rs"], revpar_calculado, atol=0.02))
 
-    # 2. Net RevPAR = RevPAR Bruto * (1 - Custo Efetivo de Distribuição)
     custo_dist = (
         (real_dataset["share_ota_pct"] / 100.0) * (real_dataset["taxa_comissao_ota_pct"] / 100.0)
         + ((100.0 - real_dataset["share_ota_pct"]) / 100.0) * 0.032
     )
     net_revpar_calculado = (real_dataset["revpar_bruto_rs"] * (1.0 - custo_dist)).round(2)
     assert np.all(np.isclose(real_dataset["net_revpar_rs"], net_revpar_calculado, atol=0.02))
-
-    # 3. Net RevPAR deve ser sempre estritamente menor que RevPAR Bruto
     assert (real_dataset["net_revpar_rs"] < real_dataset["revpar_bruto_rs"]).all()
 
-    # 4. Dreno Financeiro Total = Comissões OTA + Perda No-Show + Perda Subocupação
     dreno_calculado = (
         real_dataset["custo_comissao_ota_anual_rs"]
         + real_dataset["perda_noshow_anual_rs"]
