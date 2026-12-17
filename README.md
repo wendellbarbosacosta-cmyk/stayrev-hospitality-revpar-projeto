@@ -131,12 +131,11 @@ python pipeline_hospitality_revpar_analytics.py
 
 ---
 
-## 👤 Autor
+## Autor
 
 **Wendell Barbosa Costa**  
-*Tech Lead & Especialista em Análise de Dados, Engenharia de Analytics e Modelagem de Decisão Executiva*  
-* Perfil GitHub: [@wendellbarbosacosta-cmyk](https://github.com/wendellbarbosacosta-cmyk)
-
+Data Analyst  
+GitHub: [@wendellbarbosacosta-cmyk](https://github.com/wendellbarbosacosta-cmyk)
 ---
 
 ## 📅 Auditoria e Certificação Técnica
